@@ -1,0 +1,114 @@
+{
+  "dataset_size": 800,
+  "test_size": 198,
+  "results": [
+    {
+      "model": "Rule engine (keyword baseline)",
+      "accuracy": 0.9848,
+      "precision": 1.0,
+      "recall": 0.9688,
+      "f1": 0.9841,
+      "confusion_matrix": [
+        [
+          102,
+          0
+        ],
+        [
+          3,
+          93
+        ]
+      ]
+    },
+    {
+      "model": "TF-IDF + Logistic Regression",
+      "accuracy": 0.7424,
+      "precision": 0.8,
+      "recall": 0.625,
+      "f1": 0.7018,
+      "confusion_matrix": [
+        [
+          87,
+          15
+        ],
+        [
+          36,
+          60
+        ]
+      ],
+      "cv_f1_mean": 0.7726,
+      "cv_f1_std": 0.1435
+    },
+    {
+      "model": "TF-IDF + Naive Bayes",
+      "accuracy": 0.7475,
+      "precision": 0.8108,
+      "recall": 0.625,
+      "f1": 0.7059,
+      "confusion_matrix": [
+        [
+          88,
+          14
+        ],
+        [
+          36,
+          60
+        ]
+      ],
+      "cv_f1_mean": 0.7273,
+      "cv_f1_std": 0.2157
+    },
+    {
+      "model": "TF-IDF + Linear SVM",
+      "accuracy": 0.7374,
+      "precision": 0.7895,
+      "recall": 0.625,
+      "f1": 0.6977,
+      "confusion_matrix": [
+        [
+          86,
+          16
+        ],
+        [
+          36,
+          60
+        ]
+      ],
+      "cv_f1_mean": 0.7584,
+      "cv_f1_std": 0.1722
+    },
+    {
+      "model": "Hybrid (rules OR ML)",
+      "accuracy": 0.9242,
+      "precision": 0.8649,
+      "recall": 1.0,
+      "f1": 0.9275,
+      "confusion_matrix": [
+        [
+          87,
+          15
+        ],
+        [
+          0,
+          96
+        ]
+      ]
+    },
+    {
+      "model": "Hybrid (rules AND ML)",
+      "accuracy": 0.803,
+      "precision": 1.0,
+      "recall": 0.5938,
+      "f1": 0.7451,
+      "confusion_matrix": [
+        [
+          102,
+          0
+        ],
+        [
+          39,
+          57
+        ]
+      ]
+    }
+  ]
+}

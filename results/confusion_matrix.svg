@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="420" font-family="sans-serif">
+<text x="280" y="30" text-anchor="middle" font-size="16" font-weight="bold">Confusion Matrix — Hybrid (rules OR ML)</text>
+<rect x="80" y="60" width="200" height="150" rx="10" fill="#2e7d32" opacity="0.85"/>
+<text x="180" y="130" text-anchor="middle" font-size="36" fill="white" font-weight="bold">87</text>
+<text x="180" y="160" text-anchor="middle" font-size="13" fill="white">True Negative</text>
+<text x="180" y="178" text-anchor="middle" font-size="13" fill="white">(genuine sahi)</text>
+<rect x="290" y="60" width="200" height="150" rx="10" fill="#c62828" opacity="0.85"/>
+<text x="390" y="130" text-anchor="middle" font-size="36" fill="white" font-weight="bold">15</text>
+<text x="390" y="160" text-anchor="middle" font-size="13" fill="white">False Positive</text>
+<text x="390" y="178" text-anchor="middle" font-size="13" fill="white">(genuine ko scam bola)</text>
+<rect x="80" y="220" width="200" height="150" rx="10" fill="#c62828" opacity="0.85"/>
+<text x="180" y="290" text-anchor="middle" font-size="36" fill="white" font-weight="bold">0</text>
+<text x="180" y="320" text-anchor="middle" font-size="13" fill="white">False Negative</text>
+<text x="180" y="338" text-anchor="middle" font-size="13" fill="white">(scam miss hua)</text>
+<rect x="290" y="220" width="200" height="150" rx="10" fill="#2e7d32" opacity="0.85"/>
+<text x="390" y="290" text-anchor="middle" font-size="36" fill="white" font-weight="bold">96</text>
+<text x="390" y="320" text-anchor="middle" font-size="13" fill="white">True Positive</text>
+<text x="390" y="338" text-anchor="middle" font-size="13" fill="white">(scam pakda)</text>
+</svg>
