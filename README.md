@@ -1,10 +1,21 @@
-# Hinglish Scam Detection — Rules vs ML vs Hybrid
+# Hinglish Scam Detection — Rules vs ML Research
+
+> **Headline result:** on scam templates the systems had never seen, an
+> 11-rule keyword engine reached **F1 0.984**, TF-IDF ML models only
+> **~0.70**, and a rules-OR-ML hybrid caught **every scam (recall 1.000)**.
+> Random splits scored a misleading 100% — template-held-out evaluation is
+> the honest test. (Synthetic data; see Limitations before citing.)
 
 A small research-style study by **Sudhanshu Tomar** comparing three approaches
 to detecting Hindi/Hinglish (code-mixed Hindi-English) SMS/WhatsApp scams:
 a keyword rule engine, TF-IDF machine-learning classifiers, and hybrids.
 It grew out of [FraudShield AI](https://fraudshield-ai-o62y.vercel.app), a
 deployed scam-detector web app for Indian users.
+
+**Showcase site:** [`index.html`](index.html) in this repo is a self-contained
+static page presenting the study, with a live in-browser replica of the
+11-rule engine. Deploy it as-is on Vercel (import the repo, no build command)
+or GitHub Pages (Settings → Pages → deploy from branch, root folder).
 
 ## Research question
 
@@ -43,6 +54,14 @@ seen**?
 | Hybrid (rules OR ML) | 0.924 | 0.865 | **1.000** | 0.927 |
 | Hybrid (rules AND ML) | 0.803 | 1.000 | 0.594 | 0.745 |
 
+Grouped 5-fold cross-validation F1 (groups = templates): Logistic Regression
+0.773 ± 0.144, Naive Bayes 0.727 ± 0.216, Linear SVM 0.758 ± 0.172.
+Full per-model confusion matrices are in
+[`results/metrics.json`](results/metrics.json); the hybrid (rules OR ML)
+confusion matrix is charted in
+[`results/confusion_matrix.svg`](results/confusion_matrix.svg)
+(87 TN / 15 FP / 0 FN / 96 TP).
+
 ## Findings
 
 1. **With little data, rules generalise better than ML.** The rule engine
@@ -78,10 +97,22 @@ seen**?
 ## Run it
 
 ```bash
-pip install scikit-learn
-python3 generate_dataset.py
-python3 train_and_evaluate.py
+pip install -r requirements.txt   # scikit-learn only
+python3 generate_dataset.py       # regenerate the dataset (seeded)
+python3 train_and_evaluate.py     # train + template-held-out evaluation
 ```
 
-Outputs: `data/hinglish_sms_dataset.csv`, `results/metrics.json`,
-`results/confusion_matrix.svg`.
+Both scripts are seeded, so a fresh run reproduces the identical dataset
+and metrics. Outputs: `data/hinglish_sms_dataset.csv`,
+`results/metrics.json`, `results/confusion_matrix.svg`.
+
+## Repo layout
+
+| Path | What it is |
+|---|---|
+| `index.html` | Static showcase site (results, method, live rule-engine demo) |
+| `generate_dataset.py` | Builds the 800-message synthetic dataset from 40 templates |
+| `train_and_evaluate.py` | Rule engine + TF-IDF models + hybrids, held-out evaluation |
+| `data/hinglish_sms_dataset.csv` | 800 labelled messages (`message,label,template_id`) |
+| `results/metrics.json` | Accuracy / precision / recall / F1 / confusion matrices |
+| `results/confusion_matrix.svg` | Confusion-matrix chart for the OR-hybrid |
